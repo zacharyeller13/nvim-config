@@ -1,6 +1,9 @@
 -- See `:help vim.opt` and `:help option-list`
 local set = vim.opt
 
+-- use new experimental load
+vim.loader.enable()
+
 -- Make line numbers default
 set.number = true
 -- Relative line numbers
@@ -17,7 +20,7 @@ set.showmode = false
 -- Sync clipboard between OS and Neovim.
 --  Remove this option if you want your OS clipboard to remain independent.
 --  See `:help 'clipboard'`
---  Must have a clipboard installed - I am using `xclip` or `xsel`
+--  Must have a clipboard installed
 vim.schedule(function()
     set.clipboard = "unnamedplus"
 end)
