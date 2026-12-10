@@ -1,3 +1,6 @@
+-- use new experimental load
+vim.loader.enable()
+
 -- UI2: experimental but default opts
 require("vim._core.ui2").enable()
 
