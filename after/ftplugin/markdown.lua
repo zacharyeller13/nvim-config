@@ -51,10 +51,11 @@ vim.api.nvim_buf_create_user_command(0, "FormatTable", format_table, { desc = "F
 
 -- Kemaps
 local map = vim.keymap.set
-local opts = { noremap = true, silent = true, buffer = true, desc = "Markdown TOC" }
+---@type vim.keymap.set.Opts
+local opts = { noremap = true, silent = true, buf = 0, desc = "Markdown TOC" }
 map("n", "<leader>md", vim.cmd.Mtoc, opts)
 opts = vim.tbl_extend("force", opts, { desc = "Replace [TOC]" })
 map("n", "<leader>toc", vim.cmd.ReplaceToc, opts)
 
 --
-map("v", "<leader>f", format_table, { buffer = true, desc = "[F]ormat markdown table" })
+map("v", "<leader>f", format_table, { buf = 0, desc = "[F]ormat markdown table" })

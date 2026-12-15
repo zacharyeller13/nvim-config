@@ -9,12 +9,12 @@ end
 
 vim.keymap.set("n", "<space><space>t", function()
     inst:create_term()
-end, { buffer = true })
+end, { buf = 0 })
 
 -- k is for kallback
 vim.keymap.set("n", "<space>k", function()
     inst.callback()
-end, { buffer = true })
+end, { buf = 0 })
 
 vim.keymap.set("v", "<space><space>x", function()
     local start = vim.fn.getpos("v")[2]
@@ -28,7 +28,7 @@ vim.keymap.set("v", "<space><space>x", function()
 
     -- com, _ = com:gsub("^ +", "")
     inst:send(com)
-end, { buffer = true })
+end, { buf = 0 })
 
 vim.keymap.set("n", "<space>t", function()
     inst:toggle()

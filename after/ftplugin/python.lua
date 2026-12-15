@@ -12,12 +12,12 @@ end
 
 vim.keymap.set("n", "<space><space>t", function()
     inst:create_term()
-end, { buffer = true, desc = "Spawn [T]erminal" })
+end, { buf = 0, desc = "Spawn [T]erminal" })
 
 -- k is for kallback
 vim.keymap.set("n", "<space>k", function()
     inst.callback()
-end, { buffer = true, desc = "Fire Terminal Callback" })
+end, { buf = 0, desc = "Fire Terminal Callback" })
 
 vim.keymap.set("v", "<space><space>x", function()
     local start = vim.fn.getpos("v")[2]
@@ -46,7 +46,7 @@ vim.keymap.set("v", "<space><space>x", function()
 
     -- com, _ = com:gsub("^ +", "")
     inst:send(out)
-end, { buffer = true })
+end, { buf = 0 })
 
 vim.keymap.set("n", "<space>t", function()
     inst:toggle()

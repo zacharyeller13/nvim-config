@@ -4,7 +4,7 @@ term.callback = function() end
 
 vim.keymap.set("n", "<space><space>t", function()
     term:create_term()
-end, { buffer = true })
+end, { buf = 0 })
 
 vim.keymap.set("v", "<space><space>x", function()
     local start = vim.fn.getpos("v")[2]
@@ -18,7 +18,7 @@ vim.keymap.set("v", "<space><space>x", function()
 
     -- com, _ = com:gsub("^ +", "")
     term:send(com)
-end, { buffer = true })
+end, { buf = 0 })
 
 vim.keymap.set("n", "<space>t", function()
     term:toggle()
