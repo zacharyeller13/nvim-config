@@ -2,20 +2,14 @@ local buffer = require("string.buffer")
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
--- nvim 0.13 has multicursor and default <C-L> conflicts with harpoon keybind
+-- multicursor default <C-L> conflicts with harpoon keybind
 -- So we rebind a different keymap to fix that using
 -- the fact that mcursors are in the nvim.multicursor namespace as extmarks
 -- and there is not built-in to clear them other than the <C-L> default
-if vim.fn.has("nvim-0.13") == 1 then
-    vim.keymap.set("n", "<leader>mc", function()
-        local namespaces = vim.api.nvim_get_namespaces()
-        for name, id in pairs(namespaces) do
-            if name == "nvim.multicursor" then
-                vim.api.nvim_buf_clear_namespace(0, id, 0, -1)
-            end
-        end
-    end, { desc = "[m]ulticursor [c]lear" })
-end
+vim.keymap.set("n", "<leader>mc", function()
+    local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, { desc = "[m]ulticursor [c]lear" })
 
 -- Run lua code when necessary
 vim.keymap.set("n", "<space><space>x", "<cmd>source %<CR>")
