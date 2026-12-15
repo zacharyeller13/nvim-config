@@ -54,12 +54,10 @@ local function to_snake_case(s)
     if s:find("_", nil, true) then
         return s
     end
-    ---@type table<integer, string>[]
-    local chars = vim.fn.items(s)
+
+    local chars = vim.split(s, "")
     local buf = buffer.new(#s)
-    for _, pair in ipairs(chars) do
-        ---@type integer, string
-        local i, char = unpack(pair)
+    for i, char in ipairs(chars) do
         if i > 1 and char:upper() == char then
             buf:put("_", char:lower())
         else
