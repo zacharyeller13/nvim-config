@@ -31,7 +31,7 @@ vim.keymap.set("n", "<leader>jq", function()
 
     vim.fn.prompt_setcallback(bufnr, function(text)
         vim.system(
-            { vim.o.shell, vim.o.shellcmdflag, string.format("jq '%s' '%s'", text, filename) },
+            { vim.o.shell, vim.o.shellcmdflag, ("jq '%s' '%s'"):format(text, filename) },
             { text = true },
             function(out)
                 local res_text = ""
