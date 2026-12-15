@@ -48,12 +48,8 @@ vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" }
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",
     group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
-    callback = function()
-        if vim.fn.has("nvim-0.13") == 1 then
-            vim.hl.hl_op()
-        else
-            vim.hl.on_yank()
-        end
+    callback = function(_)
+        vim.hl.hl_op()
     end,
 })
 

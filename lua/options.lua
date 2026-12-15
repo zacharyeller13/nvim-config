@@ -1,9 +1,6 @@
 -- See `:help vim.opt` and `:help option-list`
 local set = vim.opt
 
--- use new experimental load
-vim.loader.enable()
-
 -- Make line numbers default
 set.number = true
 -- Relative line numbers
