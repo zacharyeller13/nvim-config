@@ -14,7 +14,6 @@ local M = { -- Highlight, edit, and navigate code
             "bash",
             "python",
             "c",
-            "diff",
             "groovy",
             "go",
             "html",
